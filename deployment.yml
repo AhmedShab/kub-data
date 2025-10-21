@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: story-deployment
+spec:
+  selector:
+    matchLabels:
+      app: story
+  replicas: 2
+  template:
+    metadata:
+      labels:
+        app: story
+    spec:
+      containers:
+      - name: story
+        image: ahmedshab/kub-data-demo:1
+        volumeMounts:
+        - name: story-volume
+          mountPath: /app/story
+      volumes:
+      - name: story-volume
+        persistentVolumeClaim:
+          claimName: host-pvc
